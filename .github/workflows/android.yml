@@ -7,12 +7,9 @@ permissions:
   contents: write
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: REDX Test
-        run: echo "REDX OK"
-
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -25,7 +22,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Create minimal Android project
+      - name: Setup project and wrapper
         run: |
           set -e
           mkdir -p app/src/main/java/com/redx/shell app/src/main/res/values gradle/wrapper
@@ -133,7 +130,7 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: REDX-Shell-APK
